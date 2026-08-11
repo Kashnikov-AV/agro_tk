@@ -1,0 +1,38 @@
+{% extends 'input_app/base.html' %}
+{% load crispy_forms_tags %}
+{% load tz %}
+
+{% block content %}
+{% get_current_timezone as TIME_ZONE %}
+<div class="content-sm text-center bg-body">
+    <h1 class="display-1">Эко-культура</h1>
+    <h2 class="h2">Таблица результатов</h2>
+    <div class="row g-3 m-3">
+        <table class="table">
+            <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">EC</th>
+                <th scope="col">PH</th>
+                <th scope="col">Дата</th>
+                <th scope="col">Клапан</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for obj in object_list %}
+            <tr>
+                <th scope="row">{{ obj.pk }}</th>
+                <td>{{ obj.ec }}</td>
+                <td>{{ obj.ph }}</td>
+                <td>{% localtime on %}{{ obj.date }}{% endlocaltime %}</td>
+                <td>{{ obj.valve }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <div class="col-12 mb-3">
+            <a href="{% url 'tk-list' %}" class="btn btn-secondary">Назад</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

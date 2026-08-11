@@ -1,0 +1,21 @@
+{% extends 'input_app/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="content-sm text-center bg-body">
+    <h1 class="display-1">Эко-культура</h1>
+    <h2 class="h2">Тк: {{ tk }}</h2>
+    <h2 class="h2">блок № {{ block_ }}</h2>
+    <h3 class="h3">Выберете клапан</h3>
+    <div class="row g-3 m-3">
+        {% for obj in object_list %}
+        <div class="col-12 mb-3">
+            <a href="{{ obj.get_records_url }}" class="btn btn-primary">Клапан №{{ obj.key }}</a>
+        </div>
+        {% endfor %}
+        <div class="col-12 mb-3">
+            <a href="{% url 'block-list' pk=pk  %}" class="btn btn-secondary">Назад</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

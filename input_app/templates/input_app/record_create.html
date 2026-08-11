@@ -1,0 +1,27 @@
+{% extends 'input_app/base.html' %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="content-sm text-center bg-body p-3">
+    <h1 class="display-1">Эко-культура</h1>
+    <h2 class="h2">Тк: {{ tk }}</h2>
+    <h2 class="h2">блок № {{ block_ }}</h2>
+    <h3 class="h3">Клапан № {{ valve }}</h3>
+    <form method="post" class="row g-3 m-3">
+        {% csrf_token %}
+        {% for obj in form %}
+        <div class="col-12">
+            <label for="" class="form-label">{{ obj.label }}</label>
+            {% render_field obj class="form-control" %}
+        </div>
+        {% endfor %}
+        <div class="col-12">
+            <button type="submit" class="btn btn-success">Добавить запись</button>
+        </div>
+        <div class="col-12">
+            <a href="{% url 'valve-list' block=block_ pk=pk  %}" class="btn btn-primary">Назад</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
